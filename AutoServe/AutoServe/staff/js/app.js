@@ -1,0 +1,1 @@
+console.log('AutoServe admin loaded');

@@ -1,0 +1,7 @@
+<?php require_once __DIR__ . '/../../config/database.php'; $products=$pdo->query('SELECT * FROM products LIMIT 6')->fetchAll(); $services=$pdo->query('SELECT * FROM services LIMIT 6')->fetchAll(); ?>
+<!doctype html><html><head><title>AutoServe - Home</title><link rel="stylesheet" href="../css/style.css"></head><body>
+<nav class="nav"><h2 style="color:#FFD700">AutoServe</h2><div><a href="home.php">Home</a><a href="products.php">Products</a><a href="services.php">Services</a><a href="booking.php">Booking</a><a href="contact.php">Contact</a><a href="../../auth/admin_login.php">Staff/Admin Login</a></div></nav>
+<section class="hero"><h1>Driven to Serve</h1><p>Vehicle maintenance and POS system for modern garages.</p><a class="btn" href="booking.php">Book Service Now</a></section>
+<div class="container"><h2>Featured Products</h2><div class="cards3"><?php foreach($products as $p): ?><div class="card"><h3><?= htmlspecialchars($p['name']) ?></h3><p><?= htmlspecialchars($p['description']) ?></p><strong>₱<?= number_format($p['price'],2) ?></strong></div><?php endforeach; ?></div>
+<h2>Popular Services</h2><div class="cards3"><?php foreach($services as $s): ?><div class="card"><h3><?= htmlspecialchars($s['service_name']) ?></h3><p><?= htmlspecialchars($s['description']) ?></p><strong>₱<?= number_format($s['price'],2) ?></strong></div><?php endforeach; ?></div></div>
+<script src="../js/app.js"></script></body></html>
